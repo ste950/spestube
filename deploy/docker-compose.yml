@@ -11,6 +11,13 @@
 #   docker compose -f deploy/docker-compose.yml up -d --build
 #
 # Per aggiornare: git pull, poi lo stesso comando (il --build serve: l'immagine è locale).
+# Nome del progetto Compose esplicito. Senza, Compose usa il nome della cartella,
+# "deploy", lo stesso di altri repo con il deploy in deploy/: sul Pi diventavano un
+# progetto unico, e un "up --remove-orphans" di uno avrebbe cancellato gli altri.
+# Diverso da "spestube", il nome che Compose da' al docker-compose.yml della radice:
+# lanciati sulla stessa macchina, i due non si devono prendere per lo stesso progetto.
+name: spestube-deploy
+
 services:
   spestube:
     build:
